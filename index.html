@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CECY PREGUNTAS 🗣️🔥🔥</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f8f9fa, #e0f7fa);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color 1s ease;
+    }
+
+    header {
+      background-color: #00bcd4;
+      color: white;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in;
+    }
+
+    main {
+      width: 100%;
+      max-width: 700px;
+      padding: 20px;
+      text-align: center;
+      animation: fadeInUp 1s ease-in;
+    }
+
+    .scene {
+      margin-bottom: 20px;
+      font-size: 18px;
+      animation: fadeInUp 0.8s ease-in;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .choices button {
+      background-color: #4dd0e1;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s, background-color 0.3s;
+      width: 100%;
+    }
+
+    .choices button:hover {
+      background-color: #26c6da;
+      transform: scale(1.03);
+    }
+
+    .score {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #00796b;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    #startBtn {
+      background-color: #00796b;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      margin-top: 40px;
+      transition: transform 0.2s;
+    }
+
+    #startBtn:hover {
+      transform: scale(1.05);
+    }
+
+    img.result-img {
+      max-width: 100%;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: fadeInUp 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .scene {
+        font-size: 16px;
+      }
+
+      .choices button {
+        font-size: 15px;
+        padding: 12px;
+      }
+
+      #startBtn {
+        font-size: 16px;
+        padding: 12px 24px;
+      }
+
+      .score {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CECY PREGUNTAS 🗣️🔥🔥</h1>
+    <p>Explora tus emociones y toma decisiones que construyen tu bienestar</p>
+  </header>
+
+  <main>
+    <div id="game">
+      <button id="startBtn" onclick="startGame()">Comenzar Juego</button>
+    </div>
+  </main>
+
+  <script>
+    const scenes = [
+      {
+        text: "Tu amigo está callado y distante. ¿Qué haces?",
+        options: [
+          { text: "Le preguntas si está bien", empathy: 2 },
+          { text: "Lo ignoras, no es tu problema", empathy: -1 }
+        ]
+      },
+      {
+        text: "Te equivocaste en clase y todos se rieron. ¿Cómo reaccionas?",
+        options: [
+          { text: "Respiras y lo tomas con humor", selfEsteem: 2 },
+          { text: "Te enojas y te aíslas", selfEsteem: -1 }
+        ]
+      },
+      {
+        text: "Alguien te provoca en redes sociales. ¿Qué haces?",
+        options: [
+          { text: "Ignoras y bloqueas", selfControl: 2 },
+          { text: "Respondes con insultos", selfControl: -2 }
+        ]
+      },
+      {
+        text: "Ves a alguien siendo excluido en una reunión. ¿Qué haces?",
+        options: [
+          { text: "Lo invitas a participar", empathy: 2 },
+          { text: "No haces nada, no lo conoces", empathy: -1 }
+        ]
+      },
+      {
+        text: "Recibes una crítica constructiva. ¿Cómo reaccionas?",
+        options: [
+          { text: "La agradeces y reflexionas", selfEsteem: 2 },
+          { text: "Te ofendes y la rechazas", selfEsteem: -1 }
+        ]
+      },
+      {
+        text: "Estás muy molesto por algo que pasó. ¿Qué haces?",
+        options: [
+          { text: "Respiras profundo y esperas para hablarlo", selfControl: 2 },
+          { text: "Explotas y gritas", selfControl: -2 }
+        ]
+      }
+    ];
+
+    let currentScene = 0;
+    let scores = {
+      empathy: 0,
+      selfEsteem: 0,
+      selfControl: 0
+    };
+
+    function startGame() {
+      document.getElementById("game").innerHTML = "";
+      showScene();
+    }
+
+    function showScene() {
+      const scene = scenes[currentScene];
+      const container = document.getElementById("game");
+      container.innerHTML = `
+        <div class="scene">${scene.text}</div>
+        <div class="choices">
+          ${scene.options.map((opt, i) => `
+            <button onclick="chooseOption(${i})">${opt.text}</button>
+          `).join("")}
+        </div>
+        <div class="score">
+          Empatía: ${scores.empathy} | Autoestima: ${scores.selfEsteem} | Autocontrol: ${scores.selfControl}
+        </div>
+      `;
+    }
+
+    function chooseOption(index) {
+      const option = scenes[currentScene].options[index];
+      scores.empathy += option.empathy || 0;
+      scores.selfEsteem += option.selfEsteem || 0;
+      scores.selfControl += option.selfControl || 0;
+
+      currentScene++;
+      if (currentScene < scenes.length) {
+        showScene();
+      } else {
+        endGame();
+      }
+    }
+
+    function endGame() {
+      const container = document.getElementById("game");
+      let mensajeFinal = "";
+      let imagenFinal = "";
+
+      if (scores.selfEsteem >= 4) {
+        mensajeFinal = "🌟 ¡Tu autoestima está fuerte y saludable! Sigue confiando en ti.";
+        imagenFinal = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9mWpupQyycZOWCIjVE_TSDXtLaE1PUQ1SQg&s";
+      } else {
+        mensajeFinal = "🌧️ Tu autoestima necesita cuidado. Recuerda que todos cometemos errores y mereces amor.";
+        imagenFinal = "data:image/jpeg;base64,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";
+      }
+
+      container.innerHTML = `
+        <h2>🎉 ¡Has completado la aventura emocional!</h2>
+        <p>Tu puntuación final:</p>
+        <div class="score">
+          Empatía: ${scores.empathy}<br>
+          Autoestima: ${scores.selfEsteem}<br>
+          Autocontrol: ${scores.selfControl}
+        </div>
+        <p style="margin-top:20px;">${mensajeFinal}</p>
+        <img src="${imagenFinal}" alt="Resultado emocional" class="result-img">
+        <button onclick="location.reload()">Jugar de nuevo</button>
+      `;
+    }
+  </script>
+</body>
+</html>
